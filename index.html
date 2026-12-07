@@ -377,7 +377,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
 &lt;title&gt;Insurance Advisory Partners&lt;/title&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
@@ -424,7 +424,7 @@ section.b{padding:160px 0;border-top:1px solid var(--line)}
 
 .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:56px}
 .head h2{font-weight:300;font-size:clamp(34px,4vw,52px);letter-spacing:-.035em}
-.list{display:grid;grid-template-columns:1fr 1fr;column-gap:80px}
+.list{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:80px}
 .list div{display:flex;gap:28px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line);font-size:22px;letter-spacing:-.015em;transition:color .2s,padding .3s}
 .list div:hover{color:#fff;padding-left:6px}
 .list span{font-size:12px;color:var(--g2);letter-spacing:.06em;width:20px}
@@ -441,6 +441,41 @@ footer{border-top:1px solid var(--line);padding:56px 0 48px}
 .disc a{color:var(--g2)}
 .copy{margin-top:28px;font-size:12px;color:var(--mute)}
 
+html,body{max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;background:#04060b}
+.hero{clip-path:inset(0)}
+.menu{display:none;font:400 13px var(--sans);color:var(--text);background:transparent;border:1px solid rgba(200,212,240,.25);border-radius:999px;padding:8px 16px;cursor:pointer}
+@media(max-width:900px){
+  .wrap{padding:0 22px}
+  nav .wrap{height:64px}
+  .brand svg{width:38px}.brand .wm{font-size:8.5px}.brand .r{height:22px}
+  .menu{display:block}
+  nav .links#links{display:flex;position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;padding:8px 22px 18px;background:rgba(4,6,11,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font-size:15px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  nav .links#links a{padding:12px 0;border-bottom:1px solid var(--line)}
+  nav.open .links#links{opacity:1;transform:none;pointer-events:auto}
+  nav.open{background:rgba(4,6,11,.96)}
+  .hero{height:auto;min-height:88vh;min-height:88svh;padding:110px 0 0}
+  .hero .wrap{margin-top:0;padding-bottom:30vh}
+  h1{font-size:34px;letter-spacing:-.035em}
+  .hero p{font-size:15px;margin-top:18px}
+  .cta{font-size:13px;padding:12px 22px;margin-top:28px}
+  section.b{padding:72px 0}
+  .about{gap:32px}
+  .about svg{max-width:200px}
+  .about h2{font-size:21px;line-height:1.35}
+  .facts{margin-top:56px;gap:30px}
+  .facts .n{font-size:40px}
+  .facts p{font-size:13px;margin-top:8px}
+  .list{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+  .head{margin-bottom:28px}.head h2{font-size:28px}
+  .list div{font-size:17px;padding:16px 0;gap:20px}
+  .contact{padding:100px 0 120px}
+  .contact h2{font-size:28px}
+  footer{padding:40px 0 34px}
+  .ft .links{flex-wrap:wrap;gap:12px 20px;font-size:12px}
+  .disc{font-size:10px;margin-top:26px}
+  .copy{font-size:11px}
+}
 .rv{opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s ease}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){.links{display:none}.about,.list,.facts{grid-template-columns:1fr}.about{gap:48px}.facts{gap:40px}.wrap{padding:0 24px}.ft{flex-direction:column;gap:24px;align-items:flex-start}}
 &lt;/style&gt;
@@ -453,7 +488,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 48px}
 
 &lt;nav id=&quot;nav&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
   &lt;a class=&quot;brand&quot; href=&quot;#top&quot;&gt;&lt;svg viewBox=&quot;0 0 1144 544&quot;&gt;&lt;use href=&quot;#bull&quot; fill=&quot;url(#g)&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;r&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wm gold&quot;&gt;INSURANCE&lt;br&gt;ADVISORY&lt;br&gt;PARTNERS&lt;/span&gt;&lt;/a&gt;
-  &lt;div class=&quot;links&quot;&gt;&lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;&lt;a href=&quot;#services&quot;&gt;Services&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Team&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Transactions&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Publications&lt;/a&gt;&lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;&lt;/div&gt;
+  &lt;button class=&quot;menu&quot; id=&quot;menu&quot; aria-label=&quot;Menu&quot;&gt;Menu&lt;/button&gt;
+  &lt;div class=&quot;links&quot; id=&quot;links&quot;&gt;&lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;&lt;a href=&quot;#services&quot;&gt;Services&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Team&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Transactions&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Publications&lt;/a&gt;&lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/nav&gt;
 
 &lt;section class=&quot;hero&quot; id=&quot;top&quot;&gt;
@@ -480,10 +516,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 48px}
 &lt;section class=&quot;b&quot; id=&quot;services&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
   &lt;div class=&quot;head rv&quot;&gt;&lt;h2&gt;Services&lt;/h2&gt;&lt;span class=&quot;eyebrow&quot;&gt;08&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;list rv&quot;&gt;
-    &lt;div&gt;&lt;span&gt;01&lt;/span&gt;Sell-Side M&amp;amp;A&lt;/div&gt;&lt;div&gt;&lt;span&gt;05&lt;/span&gt;Fairness Opinions&lt;/div&gt;
-    &lt;div&gt;&lt;span&gt;02&lt;/span&gt;Buy-Side M&amp;amp;A&lt;/div&gt;&lt;div&gt;&lt;span&gt;06&lt;/span&gt;Valuation Opinions&lt;/div&gt;
-    &lt;div&gt;&lt;span&gt;03&lt;/span&gt;Capital Raising Advice&lt;/div&gt;&lt;div&gt;&lt;span&gt;07&lt;/span&gt;Business Plans&lt;/div&gt;
-    &lt;div&gt;&lt;span&gt;04&lt;/span&gt;NewCo Formations&lt;/div&gt;&lt;div&gt;&lt;span&gt;08&lt;/span&gt;General Strategic Advice&lt;/div&gt;
+    &lt;div&gt;&lt;span&gt;01&lt;/span&gt;Sell-Side M&amp;amp;A&lt;/div&gt;&lt;div&gt;&lt;span&gt;02&lt;/span&gt;Buy-Side M&amp;amp;A&lt;/div&gt;&lt;div&gt;&lt;span&gt;03&lt;/span&gt;Capital Raising Advice&lt;/div&gt;&lt;div&gt;&lt;span&gt;04&lt;/span&gt;NewCo Formations&lt;/div&gt;&lt;div&gt;&lt;span&gt;05&lt;/span&gt;Fairness Opinions&lt;/div&gt;&lt;div&gt;&lt;span&gt;06&lt;/span&gt;Valuation Opinions&lt;/div&gt;&lt;div&gt;&lt;span&gt;07&lt;/span&gt;Business Plans&lt;/div&gt;&lt;div&gt;&lt;span&gt;08&lt;/span&gt;General Strategic Advice&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;&lt;/section&gt;
 
@@ -503,7 +536,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 48px}
 
 &lt;script&gt;
 document.getElementById(&#x27;yr&#x27;).textContent=new Date().getFullYear();
-const n=document.getElementById(&#x27;nav&#x27;);addEventListener(&#x27;scroll&#x27;,()=&gt;n.classList.toggle(&#x27;s&#x27;,scrollY&gt;30),{passive:true});
+const n=document.getElementById(&#x27;nav&#x27;);document.getElementById(&#x27;menu&#x27;).onclick=()=&gt;n.classList.toggle(&#x27;open&#x27;);document.querySelectorAll(&#x27;#links a&#x27;).forEach(a=&gt;a.onclick=()=&gt;n.classList.remove(&#x27;open&#x27;));addEventListener(&#x27;scroll&#x27;,()=&gt;n.classList.toggle(&#x27;s&#x27;,scrollY&gt;30),{passive:true});
 const io=new IntersectionObserver(es=&gt;es.forEach(e=&gt;{if(e.isIntersecting){e.target.classList.add(&#x27;in&#x27;);io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(&#x27;.rv&#x27;).forEach(el=&gt;io.observe(el));
 &lt;/script&gt;
