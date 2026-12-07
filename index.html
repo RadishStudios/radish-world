@@ -252,6 +252,27 @@ body.vibe #treat:hover .vbtn{border-color:rgba(214,180,90,.6);box-shadow:none}
   #gcode{width:110px;font-size:14px}
   #vid .sbar,#site .sbar{height:46px;padding:0 16px;font-size:12px}
 }
+html,body{max-width:100%;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#entry.gone,#gate.gone{pointer-events:none}
+@media(max-width:700px){
+  #gcode{font-size:16px!important;width:120px}
+  .cover h1{font-size:32px}
+  .meta{font-size:11px}
+  h2{font-size:22px}
+  p.body{font-size:14px;line-height:1.55}
+  .letter p{font-size:14px;line-height:1.55;margin-bottom:14px}
+  .letter .hd{font-size:10.5px}
+  .letter .sig{font-size:13px}
+  .promise{font-size:15px}
+  .vbtn{font-size:12px;padding:10px 14px}
+  .inv h4{font-size:15px}
+  .inv .p{font-size:12px}
+  .close h2{font-size:21px}
+  .hint{font-size:12px;padding:10px 20px}
+  .cardwrap{max-width:210px}
+  #entry h1{font-size:26px}
+}
 .rv{opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){.gxgrid{grid-template-columns:1fr 1fr}.cardwrap{margin:0 auto}.frames{grid-template-columns:1fr 1fr}.toc{flex-direction:column;gap:12px}.idea,.film{grid-template-columns:1fr}.card{margin:0 auto}.meta{flex-direction:column;gap:20px}.wrap{padding:0 22px}.inv .r{grid-template-columns:36px 1fr 110px}}
 </style>
@@ -488,7 +509,7 @@ document.querySelectorAll(&#x27;.rv&#x27;).forEach(el=&gt;io.observe(el));
 <div id="grain"></div>
 <script>
 const G=document.getElementById('gate'),GF=document.getElementById('gform'),GI=document.getElementById('gcode'),GM=document.getElementById('gmsg');
-GF.onsubmit=e=>{e.preventDefault();if(GI.value.trim().toUpperCase()==='IAP'){G.classList.add('gone');GI.blur()}else{GM.textContent='Try again';GF.classList.remove('shake');void GF.offsetWidth;GF.classList.add('shake')}};
+GF.onsubmit=e=>{e.preventDefault();if(GI.value.trim().toUpperCase()==='IAP'){G.classList.add('gone');GI.blur();setTimeout(()=>{G.style.display='none';window.scrollTo(0,0)},950)}else{GM.textContent='Try again';GF.classList.remove('shake');void GF.offsetWidth;GF.classList.add('shake')}};
 const S=document.getElementById('site'),F=S.querySelector('iframe');
 document.getElementById('openSite').onclick=()=>{if(!F.srcdoc)F.srcdoc=F.dataset.src;S.classList.add('on');document.body.classList.add('locked')};
 document.getElementById('closeSite').onclick=()=>{S.classList.remove('on');document.body.classList.remove('locked')};
@@ -503,7 +524,7 @@ const closeV=()=>{VP.pause();VD.classList.remove('on');document.body.classList.r
 document.getElementById('closeVid').onclick=closeV;
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.classList.contains('on'))document.getElementById('closeSite').click();if(VD.classList.contains('on'))closeV()}});
 const E=document.getElementById('entry');
-document.getElementById('enter').onclick=()=>{E.classList.add('go');setTimeout(()=>{E.classList.add('gone');document.body.classList.remove('locked')},700)};
+document.getElementById('enter').onclick=()=>{E.classList.add('go');setTimeout(()=>{E.classList.add('gone');document.body.classList.remove('locked');setTimeout(()=>{E.style.display='none'},1200)},700)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
