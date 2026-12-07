@@ -281,7 +281,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:900px){.gxgrid{grid-template-columns:1fr 1fr}.cardwrap{margin:0 auto}.frames{grid-template-columns:1fr 1fr}.toc{flex-direction:column;gap:12px}.idea,.film{grid-template-columns:1fr}.card{margin:0 auto}.meta{flex-direction:column;gap:20px}.wrap{padding:0 22px}.inv .r{grid-template-columns:36px 1fr 110px}}
 </style>
 </head>
-<body class="locked vibe">
+<body class="locked">
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d6626"/><stop offset=".35" stop-color="#d6b45a"/><stop offset=".55" stop-color="#f7e8a4"/><stop offset=".78" stop-color="#d6b45a"/><stop offset="1" stop-color="#8d6626"/></linearGradient>
 <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7fe6"/><stop offset=".45" stop-color="#a6dcff"/><stop offset="1" stop-color="#5a86ea"/></linearGradient>
@@ -528,7 +528,7 @@ const closeV=()=>{VP.pause();VD.classList.remove('on');document.body.classList.r
 document.getElementById('closeVid').onclick=closeV;
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.classList.contains('on'))document.getElementById('closeSite').click();if(VD.classList.contains('on'))closeV()}});
 const E=document.getElementById('entry');
-document.getElementById('enter').onclick=()=>{E.classList.add('go');setTimeout(()=>{E.classList.add('gone');document.body.classList.remove('locked');setTimeout(()=>{E.style.display='none'},1200)},700)};
+document.getElementById('enter').onclick=()=>{E.classList.add('go');document.body.classList.add('vibe');setTimeout(()=>{E.classList.add('gone');document.body.classList.remove('locked');setTimeout(()=>{E.style.display='none'},1200)},700)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
